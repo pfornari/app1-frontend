@@ -1,7 +1,12 @@
 import axios from 'axios'
 
+// La URL base de la API viene de la variable de entorno VITE_API_URL.
+// En desarrollo: http://localhost:8000 (ver .env)
+// En produccion: https://api.app1.academia.ar (se inyecta al hacer el build)
+const API_URL = import.meta.env.VITE_API_URL
+
 const api = axios.create({
-  baseURL: 'https://agroconexion.com.ar',
+  baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -32,7 +37,7 @@ api.interceptors.response.use(
       if (refresh) {
         try {
           const res = await axios.post(
-            'https://api.agroconexion.com.ar/api/token/refresh/',
+            `${API_URL}/api/token/refresh/`,
             { refresh }
           )
           sessionStorage.setItem('access_token', res.data.access)
